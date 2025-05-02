@@ -1,0 +1,19 @@
+﻿using InternifyWebAPI.Models;
+using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+
+
+namespace WebAPIApplication.Data
+{
+    public class StudentsLeadDbContext : DbContext
+    {
+        public StudentsLeadDbContext(DbContextOptions<StudentsLeadDbContext> options)
+        : base(options)
+        {
+        }
+
+        public DbSet<StudentsLead> StudentsLeads { get; set; }
+    }
+
+
+}
