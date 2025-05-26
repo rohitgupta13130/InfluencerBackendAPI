@@ -9,6 +9,7 @@ namespace WebAPIApplication.Service
         Task<int> AddAsync(StudentsLead student);
         Task<int> UpdateAsync(StudentsLead student);
         Task<int> DeleteAsync(int id);
+       
     }
 
 }

@@ -1,0 +1,10 @@
+﻿using InternifyWebAPI.Models;
+
+namespace InternifyWebAPI.Services
+{
+    public interface ILogService
+    {
+      
+        Task<int> SaveLogs(string methodName, string className, string folderName, string errorMessage, DateTime createdDate , int logsIdToReturn =0 );
+    }
+}

@@ -1,4 +1,5 @@
 ﻿using InternifyWebAPI.Models;
+using InternifyWebAPI.Services;
 using Microsoft.AspNetCore.Mvc;
 using WebAPIApplication.Service;
 
@@ -9,18 +10,36 @@ namespace WebAPIApplication.Controllers
     public class StudentsLeadController : ControllerBase
     {
         private readonly IStudentsLeadService _service;
+        private readonly ILogService _logService;
 
-        public StudentsLeadController(IStudentsLeadService service)
+        public StudentsLeadController(IStudentsLeadService service ,ILogService logService)
         {
             _service = service;
+            _logService = logService;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var students = await _service.GetAllAsync();
-            return Ok(students);
+            try
+            {
+                var students = await _service.GetAllAsync();
+                return Ok(students);
+            }
+            catch (Exception ex)
+            {
+                await _logService.SaveLogs(
+                    
+                    "GetAll",
+                    nameof(StudentsLead),
+                    "StudentsLeadController",
+                    ex.Message,
+                    DateTime.Now
+                );
+                return StatusCode(500, "An error occurred while retrieving student leads.");
+            }
         }
+
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
@@ -38,7 +57,7 @@ namespace WebAPIApplication.Controllers
             if (result > 0)
                 return Ok();
             return BadRequest();
-        }
+         }
 
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromBody] StudentsLead student)

@@ -13,6 +13,8 @@ namespace WebAPIApplication.Data
         }
 
         public DbSet<StudentsLead> StudentsLeads { get; set; }
+        //public DbSet<Logs> Logs { get; set; }
+
     }
 
 
