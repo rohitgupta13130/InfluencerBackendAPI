@@ -7,48 +7,19 @@ namespace WebAPIApplication.Service
 {
     public class StudentsLeadService : IStudentsLeadService
     {
-        private readonly StudentsLeadDbContext _context;
+        private readonly IStudentLeadRepository _repository;
 
-        public StudentsLeadService(StudentsLeadDbContext context)
+        public StudentsLeadService(IStudentLeadRepository repository)
         {
-            _context = context;
+            _repository = repository;
         }
 
-        public async Task<IEnumerable<StudentsLead>> GetAllAsync()
-        {
-            return await _context.StudentsLeads
-                .FromSqlRaw("EXEC GetStudentsLead")
-                .ToListAsync();
-        }
+        public async Task<List<StudentsLead>> GetLeadsAsync() => await _repository.GetAllAsync();
+        public async Task<StudentsLead> GetLeadAsync(int id) => await _repository.GetByIdAsync(id);
+        public async Task<int> CreateLeadAsync(StudentsLead lead) => await _repository.AddAsync(lead);
+        public async Task<int> UpdateLeadAsync(StudentsLead lead) => await _repository.UpdateAsync(lead);
+        public async Task<int> DeleteLeadAsync(int id) => await _repository.DeleteAsync(id);
 
-        public async Task<StudentsLead> GetByIdAsync(int id)
-        {
-            var result = await _context.StudentsLeads
-                .FromSqlInterpolated($"EXEC GetStudentsLead @Id={id}")
-                .ToListAsync();
-            return result.FirstOrDefault();
-        }
-
-        public async Task<int> AddAsync(StudentsLead student)
-        {
-            var result = await _context.Database.ExecuteSqlInterpolatedAsync(
-                $"EXEC SaveStudentsLead @FirstName={student.FirstName}, @LastName={student.LastName}, @PhoneNumber={student.PhoneNumber}, @Email={student.Email}, @Profession={student.Profession}, @College={student.College}, @Stream={student.Stream} ,@IdToReturn={student.ID}");
-            return result;
-        }
-
-        public async Task<int> UpdateAsync(StudentsLead student)
-        {
-            var result = await _context.Database.ExecuteSqlInterpolatedAsync(
-                $"EXEC SaveStudentsLead @ID={student.ID}, @FirstName={student.FirstName}, @LastName={student.LastName}, @PhoneNumber={student.PhoneNumber}, @Email={student.Email}, @Profession={student.Profession}, @College={student.College}, @Stream={student.Stream} ,@IdToReturn={student.ID}");
-            return result;
-        }
-
-        public async Task<int> DeleteAsync(int id)
-        {
-            var result = await _context.Database.ExecuteSqlInterpolatedAsync(
-                $"EXEC DeleteStudentsLead @ID={id}");
-            return result;
-        }
     }
 
 

@@ -1,5 +1,10 @@
 ﻿using InternifyWebAPI.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 using WebAPIApplication.Service;
 
 namespace WebAPIApplication.Controllers
@@ -8,33 +13,47 @@ namespace WebAPIApplication.Controllers
     [Route("api/[controller]")]
     public class StudentsLeadController : ControllerBase
     {
+        private IConfiguration _config;
         private readonly IStudentsLeadService _service;
 
-        public StudentsLeadController(IStudentsLeadService service)
+        public StudentsLeadController(IStudentsLeadService service, IConfiguration configuration)
         {
             _service = service;
+            _config = configuration;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var students = await _service.GetAllAsync();
+            var students = await _service.GetLeadsAsync();
             return Ok(students);
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
-            var student = await _service.GetByIdAsync(id);
+            var student = await _service.GetLeadAsync(id);
             if (student == null)
                 return NotFound();
             return Ok(student);
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] StudentsLead student)
         {
-            var result = await _service.AddAsync(student);
+            var result = await _service.CreateLeadAsync(student);
+
+            string api = "http://localhost:3000/users/profile";
+
+            HttpClient client = new HttpClient();
+
+            var response = client.GetAsync(api).Result;
+
+            if(response == null)
+                return NotFound();
+            else
+
             if (result > 0)
                 return Ok();
             return BadRequest();
@@ -43,10 +62,10 @@ namespace WebAPIApplication.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromBody] StudentsLead student)
         {
-            if (id != student.ID)
+            if (id != student.Id)
                 return BadRequest();
 
-            var result = await _service.UpdateAsync(student);
+            var result = await _service.UpdateLeadAsync(student);
             if (result > 0)
                 return Ok();
             return NotFound();
@@ -55,7 +74,7 @@ namespace WebAPIApplication.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var result = await _service.DeleteAsync(id);
+            var result = await _service.DeleteLeadAsync(id);
             if (result > 0)
                 return Ok();
             return NotFound();

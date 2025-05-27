@@ -4,11 +4,11 @@ namespace WebAPIApplication.Service
 {
     public interface IStudentsLeadService
     {
-        Task<IEnumerable<StudentsLead>> GetAllAsync();
-        Task<StudentsLead> GetByIdAsync(int id);
-        Task<int> AddAsync(StudentsLead student);
-        Task<int> UpdateAsync(StudentsLead student);
-        Task<int> DeleteAsync(int id);
+        Task<List<StudentsLead>> GetLeadsAsync();
+        Task<StudentsLead> GetLeadAsync(int id);
+        Task<int> CreateLeadAsync(StudentsLead lead);
+        Task<int> UpdateLeadAsync(StudentsLead lead);
+        Task<int> DeleteLeadAsync(int id);
     }
 
 }
