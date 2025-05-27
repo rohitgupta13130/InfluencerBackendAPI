@@ -1,3 +1,4 @@
+using InternifyWebAPI.Models;
 using InternifyWebAPI.Services;
 using Microsoft.EntityFrameworkCore;
 using WebAPIApplication.Data;
@@ -18,6 +19,7 @@ builder.Services.AddDbContext<StudentsLeadDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped<IStudentsLeadService, StudentsLeadService>();
 builder.Services.AddScoped<ILogService, LogService>();
+builder.Services.AddScoped<IProfessionsService, ProfessionsService>();
 
 builder.Services.AddCors(options =>
 {
