@@ -1,6 +1,8 @@
+
 using InternifyWebAPI.Data;
 using InternifyWebAPI.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using InternifyWebAPI.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
@@ -44,6 +46,7 @@ builder.Services.AddDbContext<StudentsLeadDbContext>(options =>
 
 builder.Services.AddScoped<IStudentLeadRepository, StudentLeadRepository>();
 builder.Services.AddScoped<IStudentsLeadService, StudentsLeadService>();
+builder.Services.AddScoped<ILogService, LogService>();
 
 builder.Services.AddCors(options =>
 {

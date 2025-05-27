@@ -1,4 +1,7 @@
-﻿using InternifyWebAPI.Models;
+﻿using System.Data;
+using InternifyWebAPI.Models;
+using InternifyWebAPI.Services;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using WebAPIApplication.Data;
 
@@ -19,8 +22,5 @@ namespace WebAPIApplication.Service
         public async Task<int> CreateLeadAsync(StudentsLead lead) => await _repository.AddAsync(lead);
         public async Task<int> UpdateLeadAsync(StudentsLead lead) => await _repository.UpdateAsync(lead);
         public async Task<int> DeleteLeadAsync(int id) => await _repository.DeleteAsync(id);
-
     }
-
-
 }
