@@ -6,86 +6,19 @@ namespace InternifyWebAPI.Services
 {
     public class ProfessionsService : IProfessionsService
     {
-        private readonly StudentsLeadDbContext _context;
-        private readonly ILogService logService;
+        private readonly IProfessionRepository _repository;
 
-        public ProfessionsService(StudentsLeadDbContext context, ILogService logService)
+        public ProfessionsService(IProfessionRepository repository)
         {
-            _context = context;
-            this.logService = logService;
+            _repository = repository;
         }
 
-        public async Task<int> AddAsync(Professions professions)
-        {
-            int result = 0;
+        public async Task<int> AddAsync(Professions professions)  => await _repository.AddAsync(professions);
+        public async  Task<int> DeleteAsync(int id) => await _repository.DeleteAsync(id);
+        public async  Task<IEnumerable<Professions>> GetAllAsync() => await _repository.GetAllAsync();
+        public async Task<Professions> GetByIdAsync(int id) => await _repository.GetByIdAsync(id);
+        public async Task<int> UpdateAsync(Professions professions) => await _repository.UpdateAsync(professions);
 
-            try
-            {
-                result = await _context.Database.ExecuteSqlInterpolatedAsync(
-               $@"EXEC Internify.SaveProfession 
-               @ProfessionName={professions.ProfessionName} ,
-               @IdToReturn={professions.Id}
-              ");
-            }
-            catch (Exception ex)
-            {
-                await logService.SaveLogs(
-                    "AddAsync",
-                    nameof(Professions),
-                    "ProfessionService",
-                    ex.Message,
-                    DateTime.Now
-                );
-            }
-
-            return result;
-        }
-
-
-        public Task<int> DeleteAsync(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public async Task<IEnumerable<Professions>> GetAllAsync()
-        {
-            try
-            {
-                var professions = await _context.Professions
-                    .FromSqlRaw("EXEC Internify.GetProfession")
-                    .ToListAsync();
-
-                return professions;
-            }
-            catch (Exception ex)
-            {
-                await logService.SaveLogs(
-                    "GetAllAsync",
-                    nameof(Professions),
-                    "StudentsLeadService",
-                    ex.Message,
-                    DateTime.Now
-                );
-
-                return Enumerable.Empty<Professions>();
-            }
-        }
-
-
-        public async Task<Professions> GetByIdAsync(int id)
-        {
-            var result = await _context.Professions
-                .FromSqlInterpolated($"EXEC Internify.GetProfession @Id={id}")
-                .ToListAsync();
-
-            return result.FirstOrDefault();
-        }
-
-
-
-        public Task<int> UpdateAsync(Professions professions)
-        {
-            throw new NotImplementedException();
-        }
     }
+
 }

@@ -1,9 +1,11 @@
 ﻿using InternifyWebAPI.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 using System.Data;
 using WebAPIApplication.Data;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
+
+
 
 namespace InternifyWebAPI.Data
 {
@@ -17,6 +19,7 @@ namespace InternifyWebAPI.Data
 
         //AddAsync
 
+       
         public async Task<int> AddAsync(StudentsLead lead)
         {
             using (var connection = _context.Database.GetDbConnection())
@@ -30,14 +33,175 @@ namespace InternifyWebAPI.Data
 
                     // Add parameters
                     var parameters = new[]
+                    {       
+                            new SqlParameter("@FirstName", lead.FirstName ?? (object)DBNull.Value),
+                            new SqlParameter("@LastName", lead.LastName ?? (object)DBNull.Value),
+                            new SqlParameter("@PhoneNumber", lead.PhoneNumber ?? (object)DBNull.Value),
+                            new SqlParameter("@Email", lead.Email ?? (object)DBNull.Value),
+                            new SqlParameter("@College", lead.CollegeName ?? (object)DBNull.Value),
+                            new SqlParameter("@Profession", lead.ProfessionId),
+                            new SqlParameter("@ChoosedPlan", lead.ChossedPlan)
+                        };
+
+                    var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
                     {
-                        new SqlParameter("@FirstName", lead.FirstName ?? (object)DBNull.Value),
-                        new SqlParameter("@LastName", lead.LastName ?? (object)DBNull.Value),
-                        new SqlParameter("@PhoneNumber", lead.PhoneNumber ?? (object)DBNull.Value),
-                        new SqlParameter("@Email", lead.Email ?? (object)DBNull.Value),
-                        new SqlParameter("@CollegeName", lead.CollegeName ?? (object)DBNull.Value),
-                        new SqlParameter("@ProfessionId", lead.ProfessionId),
-                        new SqlParameter("@ChossedPlan", lead.ChossedPlan)
+                        Direction = ParameterDirection.Output
+                    };
+
+                    command.Parameters.Add(outputParam);
+
+                    command.Parameters.AddRange(parameters);
+
+                    await command.ExecuteNonQueryAsync();
+                }
+
+                await connection.CloseAsync();
+                return lead.Id;
+            }
+        }
+
+
+
+
+        public async Task<int> DeleteAsync(int id)
+        {
+            int result = 0;
+
+            using (var connection = _context.Database.GetDbConnection())
+            {
+                await connection.OpenAsync();
+
+                using (var command = connection.CreateCommand())
+                {
+                    command.CommandText = "internify.DeleteStudentsLead"; // Your SP name
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    // Add the ID parameter
+                    var parameter = command.CreateParameter();
+                    parameter.ParameterName = "@Id";
+                    parameter.Value = id;
+                    command.Parameters.Add(parameter);
+
+                    // Execute the stored procedure and return the number of affected rows
+                    result = await command.ExecuteNonQueryAsync();
+                }
+
+                await connection.CloseAsync();
+            }
+
+            return result;
+        }
+
+
+        public async Task<List<StudentsLead>> GetAllAsync()
+        {
+            var leads = new List<StudentsLead>();
+
+            using (var connection = _context.Database.GetDbConnection())
+            {
+                await connection.OpenAsync();
+
+                using (var command = connection.CreateCommand())
+                {
+                    command.CommandText = "internify.GetStudentsLead"; // Your stored procedure name
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            var lead = new StudentsLead
+                            {
+                                Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
+                                FirstName = reader["FirstName"]?.ToString(),
+                                LastName = reader["LastName"]?.ToString(),
+                                PhoneNumber = reader["PhoneNumber"]?.ToString(),
+                                Email = reader["Email"]?.ToString(),
+                                CollegeName = reader["College"]?.ToString(),
+                                ProfessionId = reader["Profession"] != DBNull.Value ? Convert.ToInt32(reader["Profession"]) : 0,
+                                ChossedPlan = reader["ChoosedPlan"] != DBNull.Value ? Convert.ToInt32(reader["ChoosedPlan"]) : 0
+
+                            };
+
+                            leads.Add(lead);
+                        }
+                    }
+                }
+
+                await connection.CloseAsync();
+            }
+
+            return leads;
+        }
+
+
+        public async Task<StudentsLead> GetByIdAsync(int id)
+        {
+            StudentsLead lead = null;
+
+            using (var connection = _context.Database.GetDbConnection())
+            {
+                await connection.OpenAsync();
+
+                using (var command = connection.CreateCommand())
+                {
+                    command.CommandText = "internify.GetStudentsLead"; // Assuming you have this SP
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    // Add the ID parameter
+                    var parameter = command.CreateParameter();
+                    parameter.ParameterName = "@Id";
+                    parameter.Value = id;
+                    command.Parameters.Add(parameter);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            lead = new StudentsLead
+                            {
+                                Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
+                                FirstName = reader["FirstName"]?.ToString(),
+                                LastName = reader["LastName"]?.ToString(),
+                                PhoneNumber = reader["PhoneNumber"]?.ToString(),
+                                Email = reader["Email"]?.ToString(),
+                                CollegeName = reader["College"]?.ToString(),
+                                ProfessionId = reader["Profession"] != DBNull.Value ? Convert.ToInt32(reader["Profession"]) : 0,
+                                ChossedPlan = reader["ChoosedPlan"] != DBNull.Value ? Convert.ToInt32(reader["ChoosedPlan"]) : 0
+                            };
+                        }
+                    }
+                }
+
+                await connection.CloseAsync();
+            }
+
+            return lead;
+        }
+
+
+        public async Task<int> UpdateAsync(StudentsLead studentLead)
+        {
+            using (var connection = _context.Database.GetDbConnection())
+            {
+                await connection.OpenAsync();
+
+                using (var command = connection.CreateCommand())
+                {
+                    command.CommandText = "internify.SaveStudentsLead"; // Update stored procedure name
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    // Add parameters
+                    var parameters = new[]
+                    {
+                        new SqlParameter("@Id", studentLead.Id), // Ensure ID is passed for update
+                        new SqlParameter("@FirstName", studentLead.FirstName ?? (object)DBNull.Value),
+                        new SqlParameter("@LastName", studentLead.LastName ?? (object)DBNull.Value),
+                        new SqlParameter("@PhoneNumber", studentLead.PhoneNumber ?? (object)DBNull.Value),
+                        new SqlParameter("@Email", studentLead.Email ?? (object)DBNull.Value),
+                        new SqlParameter("@College", studentLead.CollegeName ?? (object)DBNull.Value),
+                        new SqlParameter("@Profession", studentLead.ProfessionId),
+                        new SqlParameter("@ChoosedPlan", studentLead.ChossedPlan)
                     };
 
                     var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
@@ -53,29 +217,9 @@ namespace InternifyWebAPI.Data
                 }
 
                 await connection.CloseAsync();
-               return lead.Id;
+                return studentLead.Id;
             }
         }
 
-
-        public Task<int> DeleteAsync(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<List<StudentsLead>> GetAllAsync()
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<StudentsLead> GetByIdAsync(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<int> UpdateAsync(StudentsLead studentLead)
-        {
-            throw new NotImplementedException();
-        }
     }
 }

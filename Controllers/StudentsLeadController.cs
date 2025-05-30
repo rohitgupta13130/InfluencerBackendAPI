@@ -18,34 +18,27 @@ namespace WebAPIApplication.Controllers
         private readonly IStudentsLeadService _service;
         private readonly ILogService _logService;
 
-        public StudentsLeadController(IStudentsLeadService service, IConfiguration configuration)
+        public StudentsLeadController(IStudentsLeadService service, IConfiguration configuration, ILogService logService)
         {
             _service = service;
             _config = configuration;
-
-        public StudentsLeadController(IStudentsLeadService service ,ILogService logService)
-        {
-            _service = service;
             _logService = logService;
-
         }
+
 
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
 
-            var students = await _service.GetLeadsAsync();
-            return Ok(students);
-
             try
             {
-                var students = await _service.GetAllAsync();
+                var students = await _service.GetLeadsAsync();
                 return Ok(students);
             }
             catch (Exception ex)
             {
                 await _logService.SaveLogs(
-                    
+
                     "GetAll",
                     nameof(StudentsLead),
                     "StudentsLeadController",

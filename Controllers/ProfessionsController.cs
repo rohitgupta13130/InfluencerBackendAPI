@@ -11,11 +11,13 @@ namespace InternifyWebAPI.Controllers
     {
         private readonly IProfessionsService _service;
         private readonly ILogService _logService;
+        private readonly IConfiguration _configuration;
 
-        public ProfessionsController(IProfessionsService professions, ILogService logService)
+        public ProfessionsController(IProfessionsService professions, ILogService logService, IConfiguration configuration)
         {
             _service = professions;
             _logService = logService;
+            _configuration = configuration;
         }
         [HttpGet]
         public async Task<IActionResult> GetAll()
