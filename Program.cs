@@ -44,9 +44,15 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<StudentsLeadDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+
 builder.Services.AddScoped<IStudentLeadRepository, StudentLeadRepository>();
+builder.Services.AddScoped<IProfessionRepository, ProfessionRepository>();
+builder.Services.AddScoped<ICoursesRepository, CoursesRepository>();
+builder.Services.AddScoped<ICoursesRepository, CoursesRepository>();
 builder.Services.AddScoped<IStudentsLeadService, StudentsLeadService>();
 builder.Services.AddScoped<ILogService, LogService>();
+builder.Services.AddScoped<IProfessionsService, ProfessionsService>();
+builder.Services.AddScoped<ICoursesService, CoursesService>();
 
 builder.Services.AddCors(options =>
 {
