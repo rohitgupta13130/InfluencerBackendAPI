@@ -1,5 +1,6 @@
 ﻿using InternifyWebAPI.Models;
 using InternifyWebAPI.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Serilog;
@@ -44,6 +45,7 @@ namespace InternifyWebAPI.Controllers
            
         }
 
+        [Authorize]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {

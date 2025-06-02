@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using InternifyWebAPI.Services;
 using Serilog;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace InternifyWebAPI.Controllers
 {
@@ -20,6 +22,8 @@ namespace InternifyWebAPI.Controllers
             _logService = logService;
             _configuration = configuration;
         }
+
+        [Authorize]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
