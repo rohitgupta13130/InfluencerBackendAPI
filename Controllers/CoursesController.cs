@@ -1,5 +1,6 @@
 ﻿using InternifyWebAPI.Models;
 using InternifyWebAPI.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -28,6 +29,7 @@ namespace InternifyWebAPI.Controllers
             return BadRequest();
         }
 
+        [Authorize]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
