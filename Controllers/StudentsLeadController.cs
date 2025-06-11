@@ -71,26 +71,9 @@ namespace WebAPIApplication.Controllers
             {
                 var result = await _service.CreateLeadAsync(student);
 
-                string api = "http://localhost:3000/users/profile";
-
-                HttpClient client = new HttpClient();
-
-                var response = client.GetAsync(api).Result;
-
-                if (response == null)
-                {
-                    Log.Warning("StudentsLeadController - Create: External API response was null");
-                    return NotFound();
-                }
-                else
-
-                if (result > 0)
-                {
-                    Log.Information("StudentsLeadController - Create successful");
-                    return Ok();
-                }
-                Log.Warning("StudentsLeadController - Create failed");
-                return BadRequest();
+            if (result > 0)
+                return Ok(new { id= result });
+            return BadRequest();
 
             }
             catch (Exception ex)
@@ -100,6 +83,7 @@ namespace WebAPIApplication.Controllers
                 return StatusCode(500, "An error occurred while creating student lead.");
             }
           
+
          }
 
         [HttpPut("{id}")]
