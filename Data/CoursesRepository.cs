@@ -170,17 +170,18 @@ namespace InternifyWebAPI.Data
 
                         using (var reader = await command.ExecuteReaderAsync())
                         {
+                            
                             if (await reader.ReadAsync())
                             {
-
-                                Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
-                                CourseName = reader["CourseName"]?.ToString(),
-                                Amount = reader["Amount"] != DBNull.Value ? Convert.ToInt32(reader["Amount"]) : 0,
+                                courses = new Courses();
+                                courses.Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0;
+                                courses.CourseName = reader["CourseName"]?.ToString();
+                                courses.Amount = reader["Amount"] != DBNull.Value ? Convert.ToInt32(reader["Amount"]) : 0;
                                 // Add more fields as per your Professions model and SP result
-                            };
                             }
-
                         }
+
+                        
                     }
 
                     await connection.CloseAsync();
