@@ -66,18 +66,8 @@ namespace WebAPIApplication.Controllers
         {
             var result = await _service.CreateLeadAsync(student);
 
-            string api = "http://localhost:3000/users/profile";
-
-            HttpClient client = new HttpClient();
-
-            var response = client.GetAsync(api).Result;
-
-            if(response == null)
-                return NotFound();
-            else
-
             if (result > 0)
-                return Ok();
+                return Ok(new { id= result });
             return BadRequest();
          }
 

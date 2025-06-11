@@ -139,7 +139,8 @@ namespace InternifyWebAPI.Data
                             courses = new Courses
                             {
                                 Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
-                                CourseName = reader["CourseName"]?.ToString()
+                                CourseName = reader["CourseName"]?.ToString(),
+                                Amount = reader["Amount"] != DBNull.Value ? Convert.ToInt32(reader["Amount"]) : 0,
                                 // Add more fields as per your Professions model and SP result
                             };
                         }
