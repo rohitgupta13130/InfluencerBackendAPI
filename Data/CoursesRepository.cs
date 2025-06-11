@@ -2,6 +2,7 @@
 using InternifyWebAPI.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 using WebAPIApplication.Data;
 
 namespace InternifyWebAPI.Data
@@ -16,176 +17,232 @@ namespace InternifyWebAPI.Data
         }
         public async Task<int> AddAsync(Courses courses)
         {
-            
-            using (var connection = _context.Database.GetDbConnection())
+            Log.Information("AddAsync method called");
+            try
             {
-                await connection.OpenAsync();
-
-                using (var command = connection.CreateCommand())
+                using (var connection = _context.Database.GetDbConnection())
                 {
-                    command.CommandText = "internify.savecourses"; // Stored Procedure name
-                    command.CommandType = CommandType.StoredProcedure;
+                    await connection.OpenAsync();
 
-                    // Add parameters
-                    var parameters = new[]
+                    using (var command = connection.CreateCommand())
                     {
+                        command.CommandText = "internify.savecourses"; // Stored Procedure name
+                        command.CommandType = CommandType.StoredProcedure;
+
+                        // Add parameters
+                        var parameters = new[]
+                        {
                             new SqlParameter("@CourseName", courses.CourseName ?? (object)DBNull.Value),
-                           
+
                         };
 
-                    var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
-                    {
-                        Direction = ParameterDirection.Output
-                    };
+                        var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
+                        {
+                            Direction = ParameterDirection.Output
+                        };
 
-                    command.Parameters.Add(outputParam);
+                        command.Parameters.Add(outputParam);
 
-                    command.Parameters.AddRange(parameters);
+                        command.Parameters.AddRange(parameters);
 
-                    await command.ExecuteNonQueryAsync();
+                        await command.ExecuteNonQueryAsync();
+                    }
+
+                    await connection.CloseAsync();
+                    Log.Information("Courses added successfully: {@Course}", courses);
+                    return courses.Id;
                 }
-
-                await connection.CloseAsync();
-                return courses.Id;
             }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error occurred in AddAsync");
+                throw;
+            }
+           
         }
 
         public async Task<int> DeleteAsync(int id)
         {
-            int result = 0;
-
-            using (var connection = _context.Database.GetDbConnection())
+            Log.Information("DeleteAsync method called for ID:{Id}", id);
+            try
             {
-                await connection.OpenAsync();
+                int result = 0;
 
-                using (var command = connection.CreateCommand())
+                using (var connection = _context.Database.GetDbConnection())
                 {
-                    command.CommandText = "internify.DeleteCourses"; // Your stored procedure name
-                    command.CommandType = CommandType.StoredProcedure;
+                    await connection.OpenAsync();
 
-                    // Add the ID parameter
-                    var parameter = command.CreateParameter();
-                    parameter.ParameterName = "@Id";
-                    parameter.Value = id;
-                    command.Parameters.Add(parameter);
+                    using (var command = connection.CreateCommand())
+                    {
+                        command.CommandText = "internify.DeleteCourses"; // Your stored procedure name
+                        command.CommandType = CommandType.StoredProcedure;
 
-                    // Execute the stored procedure and return the number of affected rows
-                    result = await command.ExecuteNonQueryAsync();
+                        // Add the ID parameter
+                        var parameter = command.CreateParameter();
+                        parameter.ParameterName = "@Id";
+                        parameter.Value = id;
+                        command.Parameters.Add(parameter);
+
+                        // Execute the stored procedure and return the number of affected rows
+                        result = await command.ExecuteNonQueryAsync();
+                    }
+
+                    await connection.CloseAsync();
+                    Log.Information("Courses deleted successfully. ID: {Id}", id);
                 }
 
-                await connection.CloseAsync();
+                return result;
             }
-
-            return result;
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error occurred in DeleteAsync for ID: {Id}", id);
+                throw;
+            }
+            
         }
 
         public async Task<List<Courses>> GetAllAsync()
         {
+            Log.Information("GetAllAsync method called");
             var courses = new List<Courses>();
 
-            using (var connection = _context.Database.GetDbConnection())
+            try
             {
-                await connection.OpenAsync();
-
-                using (var command = connection.CreateCommand())
+                using (var connection = _context.Database.GetDbConnection())
                 {
-                    command.CommandText = "internify.getcourses"; // Replace with your actual stored procedure name
-                    command.CommandType = CommandType.StoredProcedure;
+                    await connection.OpenAsync();
 
-                    using (var reader = await command.ExecuteReaderAsync())
+                    using (var command = connection.CreateCommand())
                     {
-                        while (await reader.ReadAsync())
-                        {
-                            var courselst = new Courses
-                            {
-                                Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
-                                CourseName = reader["CourseName"]?.ToString()
-                                // Add other properties as needed
-                            };
+                        command.CommandText = "internify.getcourses"; // Replace with your actual stored procedure name
+                        command.CommandType = CommandType.StoredProcedure;
 
-                           courses.Add(courselst);
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var courselst = new Courses
+                                {
+                                    Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
+                                    CourseName = reader["CourseName"]?.ToString()
+                                    // Add other properties as needed
+                                };
+
+                                courses.Add(courselst);
+                            }
                         }
                     }
+
+                    await connection.CloseAsync();
+                    Log.Information("Total {count} profesion retrived", courses.Count);
                 }
 
-                await connection.CloseAsync();
+                return courses;
             }
-
-            return courses;
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error occurred in GetAllAsync");
+                throw;
+            }
+           
         }
 
         public async Task<Courses> GetByIdAsync(int id)
         {
+            Log.Information("GetByIdAsync method called for ID: {Id}", id);
             Courses courses = null;
 
-            using (var connection = _context.Database.GetDbConnection())
+            try
             {
-                await connection.OpenAsync();
-
-                using (var command = connection.CreateCommand())
+                using (var connection = _context.Database.GetDbConnection())
                 {
-                    command.CommandText = "internify.GetCourses"; // Replace with your actual stored procedure name
-                    command.CommandType = CommandType.StoredProcedure;
+                    await connection.OpenAsync();
 
-                    var parameter = command.CreateParameter();
-                    parameter.ParameterName = "@Id";
-                    parameter.Value = id;
-                    command.Parameters.Add(parameter);
-
-                    using (var reader = await command.ExecuteReaderAsync())
+                    using (var command = connection.CreateCommand())
                     {
-                        if (await reader.ReadAsync())
+                        command.CommandText = "internify.GetCourses"; // Replace with your actual stored procedure name
+                        command.CommandType = CommandType.StoredProcedure;
+
+                        var parameter = command.CreateParameter();
+                        parameter.ParameterName = "@Id";
+                        parameter.Value = id;
+                        command.Parameters.Add(parameter);
+
+                        using (var reader = await command.ExecuteReaderAsync())
                         {
-                            courses = new Courses
+                            if (await reader.ReadAsync())
                             {
-                                Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
-                                CourseName = reader["CourseName"]?.ToString(),
-                                Amount = reader["Amount"] != DBNull.Value ? Convert.ToInt32(reader["Amount"]) : 0,
-                                // Add more fields as per your Professions model and SP result
-                            };
+                                courses = new Courses
+                                {
+                                    Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
+                                    CourseName = reader["CourseName"]?.ToString()
+                                    // Add more fields as per your Professions model and SP result
+                                };
+                            }
                         }
                     }
+
+                    await connection.CloseAsync();
+                    if (courses != null)
+                        Log.Information("courses retrieved: {@Courses}", courses);
+                    else
+                        Log.Warning("No courses found for ID: {Id}", id);
                 }
 
-                await connection.CloseAsync();
+                return courses;
             }
-
-            return courses;
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Error occurred in GetByIdAsync for ID: {Id}", id);
+                throw;
+            }
+            
         }
 
         public async Task<int> UpdateAsync(Courses courses)
         {
-            using (var connection = _context.Database.GetDbConnection())
+            Log.Information("UpdateAsync method called for ID: {Id}", courses.Id);
+            try
             {
-                await connection.OpenAsync();
-
-                using (var command = connection.CreateCommand())
+                using (var connection = _context.Database.GetDbConnection())
                 {
-                    command.CommandText = "internify.SaveCourses"; // Use your actual stored procedure name
-                    command.CommandType = CommandType.StoredProcedure;
+                    await connection.OpenAsync();
 
-                    // Add parameters
-                    var parameters = new[]
+                    using (var command = connection.CreateCommand())
                     {
+                        command.CommandText = "internify.SaveCourses"; // Use your actual stored procedure name
+                        command.CommandType = CommandType.StoredProcedure;
+
+                        // Add parameters
+                        var parameters = new[]
+                        {
                 new SqlParameter("@Id", courses.Id), // Ensure ID is passed for update
                 new SqlParameter("@CourseName", courses.CourseName ?? (object)DBNull.Value),
 
             };
 
-                    var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
-                    {
-                        Direction = ParameterDirection.Output
-                    };
+                        var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
+                        {
+                            Direction = ParameterDirection.Output
+                        };
 
-                    command.Parameters.Add(outputParam);
-                    command.Parameters.AddRange(parameters);
+                        command.Parameters.Add(outputParam);
+                        command.Parameters.AddRange(parameters);
 
-                    await command.ExecuteNonQueryAsync();
+                        await command.ExecuteNonQueryAsync();
+                    }
+
+                    await connection.CloseAsync();
+                    Log.Information("Courses updated succesfully: {@Courses}", courses);
+                    return courses.Id;
                 }
-
-                await connection.CloseAsync();
-                return courses.Id;
             }
+            catch(Exception ex)
+            {
+                Log.Error(ex, "Error occurred in UpdateAsync for ID: {Id}", courses.Id);
+                throw;
+            }
+           
         }
     }
 }
