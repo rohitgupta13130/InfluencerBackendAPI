@@ -58,7 +58,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngularApp", policy =>
     {
-        policy.WithOrigins("http://localhost:4200") // your Angular app origin
+        policy.WithOrigins("*") // your Angular app origin
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
