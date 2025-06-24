@@ -58,6 +58,17 @@ builder.Services.AddScoped<ILogService, LogService>();
 builder.Services.AddScoped<IProfessionsService, ProfessionsService>();
 builder.Services.AddScoped<ICoursesService, CoursesService>();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngularApp", policy =>
+    {
+        policy.WithOrigins("*") // your Angular app origin
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
+
 var app = builder.Build();
 
 app.UseAuthentication();
