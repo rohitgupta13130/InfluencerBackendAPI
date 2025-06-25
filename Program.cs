@@ -49,10 +49,12 @@ builder.Services.AddScoped<IStudentLeadRepository, StudentLeadRepository>();
 builder.Services.AddScoped<IProfessionRepository, ProfessionRepository>();
 builder.Services.AddScoped<ICoursesRepository, CoursesRepository>();
 builder.Services.AddScoped<ICoursesRepository, CoursesRepository>();
+builder.Services.AddScoped<IOrdersRepository , OrdersRepository>();
 builder.Services.AddScoped<IStudentsLeadService, StudentsLeadService>();
 builder.Services.AddScoped<ILogService, LogService>();
 builder.Services.AddScoped<IProfessionsService, ProfessionsService>();
 builder.Services.AddScoped<ICoursesService, CoursesService>();
+builder.Services.AddScoped<IOrdersService, OrdersService>();
 
 builder.Services.AddCors(options =>
 {

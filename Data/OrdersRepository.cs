@@ -26,13 +26,13 @@ namespace InternifyWebAPI.Data
 
                     using (var command = connection.CreateCommand())
                     {
-                        command.CommandText = "internify.saveorders"; // Stored Procedure name
+                        command.CommandText = "internify.SaveOrders"; // Stored Procedure name
                         command.CommandType = CommandType.StoredProcedure;
 
                         // Add parameters
                         var parameters = new[]
                         {
-                            new SqlParameter("@Id", orders.Id == 0 ? (object)DBNull.Value : orders.Id),
+                            //new SqlParameter("@Id", orders.Id == 0 ? (object)DBNull.Value : orders.Id),
                             new SqlParameter("@StudentLeadId", orders.StudentLeadId==0 ?(object)DBNull.Value : orders.StudentLeadId),
                             new SqlParameter("@PaymentStatus", orders.PaymentStatus ?? (object)DBNull.Value),
                             new SqlParameter("@TransactionId", orders.TransactionId ?? (object)DBNull.Value),
