@@ -16,6 +16,7 @@ namespace WebAPIApplication.Data
         //public DbSet<Logs> Logs { get; set; }
         public DbSet<Professions> Professions { get; set; }
         public DbSet<Courses> Courses { get; set; }
+        public DbSet<Orders> Orders { get; set; }
 
     }
 
