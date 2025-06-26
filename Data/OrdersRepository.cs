@@ -32,12 +32,11 @@ namespace InternifyWebAPI.Data
                         // Add parameters
                         var parameters = new[]
                         {
-                            //new SqlParameter("@Id", orders.Id == 0 ? (object)DBNull.Value : orders.Id),
-                            new SqlParameter("@StudentLeadId", orders.StudentLeadId==0 ?(object)DBNull.Value : orders.StudentLeadId),
+                            new SqlParameter("@Id", orders.Id),
+                            new SqlParameter("@StudentLeadId", orders.StudentLeadId),
                             new SqlParameter("@PaymentStatus", orders.PaymentStatus ?? (object)DBNull.Value),
                             new SqlParameter("@TransactionId", orders.TransactionId ?? (object)DBNull.Value),
                             new SqlParameter("@ChoosedPlan", orders.ChoosedPlan ?? (object)DBNull.Value)
-
                         };
 
                         var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
@@ -46,14 +45,14 @@ namespace InternifyWebAPI.Data
                         };
 
                         command.Parameters.Add(outputParam);
-
                         command.Parameters.AddRange(parameters);
 
                         await command.ExecuteNonQueryAsync();
+                        orders.Id = (int)(outputParam.Value ?? 0);
                     }
 
                     await connection.CloseAsync();
-                    Log.Information("Courses added successfully: {@Orders}", orders);
+                    Log.Information("Order added successfully: {@Order}", orders);
                     return orders.Id;
                 }
             }
@@ -63,6 +62,7 @@ namespace InternifyWebAPI.Data
                 throw;
             }
         }
+
 
         public async Task<int> DeleteAsync(int id)
         {

@@ -38,7 +38,7 @@ namespace InternifyWebAPI.Data
                     // Add parameters
                     var parameters = new[]
                     {
-                        new SqlParameter("@ID", lead.Id ),
+                            new SqlParameter("@ID", lead.Id ),
                             new SqlParameter("@FirstName", lead.FirstName ?? (object)DBNull.Value),
                             new SqlParameter("@LastName", lead.LastName ?? (object)DBNull.Value),
                             new SqlParameter("@PhoneNumber", lead.PhoneNumber ?? (object)DBNull.Value),
@@ -256,7 +256,7 @@ namespace InternifyWebAPI.Data
                         new SqlParameter("@College", studentLead.CollegeName ?? (object)DBNull.Value),
                         new SqlParameter("@Profession", studentLead.ProfessionId),
                         new SqlParameter("@ChoosedPlan", studentLead.ChossedPlan)
-                    };
+                       };
 
                         var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
                         {

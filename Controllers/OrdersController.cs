@@ -22,12 +22,7 @@ namespace InternifyWebAPI.Controllers
         {
             Log.Information("Create method called in OrdersController");
 
-            if (!ModelState.IsValid)
-            {
-                Log.Warning("Invalid model state");
-                return BadRequest(ModelState);
-            }
-
+        
             try
             {
                 var result = await _service.AddAsync(orders);

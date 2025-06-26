@@ -17,7 +17,7 @@ namespace InternifyWebAPI.Data
         }
         public async Task<int> AddAsync(Professions professions)
         {
-            Log.Information("AddAsync method called");
+            Log.Information("AddAsync method called for Professions");
             try
             {
                 using (var connection = _context.Database.GetDbConnection())
@@ -29,23 +29,24 @@ namespace InternifyWebAPI.Data
                         command.CommandText = "internify.SaveProfession"; // Stored Procedure name
                         command.CommandType = CommandType.StoredProcedure;
 
-                        // Add parameters
+                        // Define input parameters
                         var parameters = new[]
                         {
+                            new SqlParameter("@Id", professions.Id),
                             new SqlParameter("@ProfessionName", professions.ProfessionName ?? (object)DBNull.Value),
-
                         };
 
+                        // Define output parameter
                         var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
                         {
                             Direction = ParameterDirection.Output
                         };
 
+                        command.Parameters.AddRange(parameters);
                         command.Parameters.Add(outputParam);
 
-                        command.Parameters.AddRange(parameters);
-
                         await command.ExecuteNonQueryAsync();
+                        professions.Id = (int)(outputParam.Value ?? 0);
                     }
 
                     await connection.CloseAsync();
@@ -55,11 +56,11 @@ namespace InternifyWebAPI.Data
             }
             catch (Exception ex)
             {
-                Log.Error(ex, "Error occurred in AddAsync");
+                Log.Error(ex, "Error occurred in AddAsync for Professions");
                 throw;
             }
-            
         }
+
 
         public async Task<int> DeleteAsync(int id)
         {

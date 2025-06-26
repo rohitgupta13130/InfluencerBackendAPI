@@ -17,7 +17,7 @@ namespace InternifyWebAPI.Data
         }
         public async Task<int> AddAsync(Courses courses)
         {
-            Log.Information("AddAsync method called");
+            Log.Information("AddAsync method called for Courses");
             try
             {
                 using (var connection = _context.Database.GetDbConnection())
@@ -26,40 +26,43 @@ namespace InternifyWebAPI.Data
 
                     using (var command = connection.CreateCommand())
                     {
-                        command.CommandText = "internify.savecourses"; // Stored Procedure name
+                        command.CommandText = "internify.SaveCourses"; // Stored Procedure name
                         command.CommandType = CommandType.StoredProcedure;
 
-                        // Add parameters
+                        // Define input parameters
                         var parameters = new[]
                         {
+                            new SqlParameter("@Id", courses.Id),
                             new SqlParameter("@CourseName", courses.CourseName ?? (object)DBNull.Value),
-
+                            new SqlParameter("@Amount", courses.Amount)
                         };
 
+                        // Define output parameter
                         var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
                         {
                             Direction = ParameterDirection.Output
                         };
 
+                        command.Parameters.AddRange(parameters);
                         command.Parameters.Add(outputParam);
 
-                        command.Parameters.AddRange(parameters);
-
                         await command.ExecuteNonQueryAsync();
+                        courses.Id = (int)(outputParam.Value ?? 0);
                     }
 
                     await connection.CloseAsync();
-                    Log.Information("Courses added successfully: {@Course}", courses);
+                    Log.Information("Course added successfully: {@Course}", courses);
                     return courses.Id;
                 }
             }
             catch (Exception ex)
             {
-                Log.Error(ex, "Error occurred in AddAsync");
+                Log.Error(ex, "Error occurred in AddAsync for Courses");
                 throw;
             }
-           
         }
+
+
 
         public async Task<int> DeleteAsync(int id)
         {
@@ -124,7 +127,8 @@ namespace InternifyWebAPI.Data
                                 var courselst = new Courses
                                 {
                                     Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
-                                    CourseName = reader["CourseName"]?.ToString()
+                                    CourseName = reader["CourseName"]?.ToString(),
+                                    Amount = reader["Amount"] !=DBNull.Value ? Convert.ToInt32(reader["Id"]):0
                                     // Add other properties as needed
                                 };
 
@@ -134,7 +138,7 @@ namespace InternifyWebAPI.Data
                     }
 
                     await connection.CloseAsync();
-                    Log.Information("Total {count} profesion retrived", courses.Count);
+                    Log.Information("Total {count} courses retrived", courses.Count);
                 }
 
                 return courses;
@@ -218,10 +222,10 @@ namespace InternifyWebAPI.Data
                         // Add parameters
                         var parameters = new[]
                         {
-                new SqlParameter("@Id", courses.Id), // Ensure ID is passed for update
-                new SqlParameter("@CourseName", courses.CourseName ?? (object)DBNull.Value),
+                            new SqlParameter("@Id", courses.Id), // Ensure ID is passed for update
+                            new SqlParameter("@CourseName", courses.CourseName ?? (object)DBNull.Value),
 
-            };
+                        };
 
                         var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
                         {

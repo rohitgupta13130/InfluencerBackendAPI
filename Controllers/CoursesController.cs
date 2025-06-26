@@ -21,6 +21,7 @@ namespace InternifyWebAPI.Controllers
             _logService = logService;
             _configuration = configuration;
         }
+
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] Courses courses)
         {
@@ -39,7 +40,7 @@ namespace InternifyWebAPI.Controllers
             catch (Exception ex)
             {
                 Log.Error(ex, "Exception occurred in Create method");
-                await _logService.SaveLogs("Create", nameof(Courses), "CoursesController", ex.Message, DateTime.Now);
+             //   await _logService.SaveLogs("Create", nameof(Courses), "CoursesController", ex.Message, DateTime.Now);
                 return StatusCode(500, "An error occurred while creating the course.");
             }
            
