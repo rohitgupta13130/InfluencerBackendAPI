@@ -17,6 +17,7 @@ namespace WebAPIApplication.Data
         public DbSet<Professions> Professions { get; set; }
         public DbSet<Courses> Courses { get; set; }
         public DbSet<Orders> Orders { get; set; }
+        public DbSet<OrderStatus> OrderStatus { get; set; }
 
     }
 
