@@ -33,7 +33,7 @@ namespace InternifyWebAPI.Data
                         // Add parameters
                         var parameters = new[]
                         {
-                            new SqlParameter("@Id", orderStatus.OrderId),
+                            new SqlParameter("@Id", orderStatus.Id),
                             new SqlParameter("@State", orderStatus.State),
                             new SqlParameter("@transactionId", orderStatus.TransactionId ?? (object)DBNull.Value),
                             new SqlParameter("@Amount", orderStatus.Amount ?? (object)DBNull.Value),
@@ -49,12 +49,12 @@ namespace InternifyWebAPI.Data
                         command.Parameters.AddRange(parameters);
 
                         await command.ExecuteNonQueryAsync();
-                        orderStatus.OrderId = (int)(outputParam.Value ?? 0);
+                        orderStatus.Id = (int)(outputParam.Value ?? 0);
                     }
 
                     await connection.CloseAsync();
                     Log.Information("Order added successfully: {@Order}", orderStatus);
-                    return orderStatus.OrderId;
+                    return orderStatus.Id;
                 }
             }
             catch (Exception ex)
@@ -127,7 +127,7 @@ namespace InternifyWebAPI.Data
                             {
                                 var orderlst = new OrderStatus
                                 {
-                                    OrderId = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
+                                    Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
                                     State = reader["State"]?.ToString(),
                                     TransactionId = reader["TransactionId"]?.ToString(),
                                     Amount = reader["Amount"]?.ToString()
@@ -180,7 +180,7 @@ namespace InternifyWebAPI.Data
                             if (await reader.ReadAsync())
                             {
                                 orderStatus = new OrderStatus();
-                                orderStatus.OrderId = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0;
+                                orderStatus.Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0;
                                 orderStatus.State = reader["State"]?.ToString();
                                 orderStatus.TransactionId = reader["TransactionId"]?.ToString();
                                 orderStatus.Amount = reader["Amount"]?.ToString();
@@ -210,7 +210,7 @@ namespace InternifyWebAPI.Data
 
         public async Task<int> UpdateAsync(OrderStatus orderStatus)
         {
-            Log.Information("UpdateAsync method called for ID: {Id}", orderStatus.OrderId);
+            Log.Information("UpdateAsync method called for ID: {Id}", orderStatus.Id);
             try
             {
                 using (var connection = _context.Database.GetDbConnection())
@@ -225,7 +225,7 @@ namespace InternifyWebAPI.Data
                         // Add parameters
                         var parameters = new[]
                         {
-                            new SqlParameter("@Id", orderStatus.OrderId),
+                            new SqlParameter("@Id", orderStatus.Id),
                             new SqlParameter("@State", orderStatus.State),
                             new SqlParameter("@transactionId", orderStatus.TransactionId ?? (object)DBNull.Value),
                             new SqlParameter("@Amount", orderStatus.Amount ?? (object)DBNull.Value),
@@ -244,12 +244,12 @@ namespace InternifyWebAPI.Data
 
                     await connection.CloseAsync();
                     Log.Information("Courses updated succesfully: {@Courses}", orderStatus);
-                    return orderStatus.OrderId;
+                    return orderStatus.Id;
                 }
             }
             catch (Exception ex)
             {
-                Log.Error(ex, "Error occurred in UpdateAsync for ID: {Id}", orderStatus.OrderId);
+                Log.Error(ex, "Error occurred in UpdateAsync for ID: {Id}", orderStatus.Id);
                 throw;
             }
 
