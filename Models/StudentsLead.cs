@@ -15,7 +15,7 @@ namespace InternifyWebAPI.Models
         [RegularExpression(@"^[a-zA-Z0-9]+(\s[a-zA-Z0-9]+)*$", ErrorMessage = "Special characters are not allowed, and spaces are only allowed between words")]
         public string LastName { get; set; }
 
-        [RegularExpression(@"^[6-9]\d{9}$", ErrorMessage = "Invalid Indian phone number.")]
+        [RegularExpression(@"^0?[6-9]\d{9}$", ErrorMessage = "Invalid Indian phone number.")]
         public string PhoneNumber { get; set; }
 
         [RegularExpression(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", ErrorMessage = "Invalid email format.")]
