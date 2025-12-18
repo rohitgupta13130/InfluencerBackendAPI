@@ -21,6 +21,7 @@ namespace InternifyWebAPI.Models
         [RegularExpression(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", ErrorMessage = "Invalid email format.")]
         public string Email { get; set; }
 
+
         [StringLength(50, ErrorMessage = "CollegeName can't be longer than 100 characters")]
         [RegularExpression(@"^[a-zA-Z0-9]+(\s[a-zA-Z0-9]+)*$", ErrorMessage = "Special characters are not allowed, and spaces are only allowed between words")]
         public string CollegeName { get; set; }
