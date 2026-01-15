@@ -1,4 +1,5 @@
-﻿using InternifyWebAPI.Models;
+﻿using InternifyWebAPI.Enum;
+using InternifyWebAPI.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
@@ -11,8 +12,8 @@ namespace InternifyWebAPI.Data
 {
     public class StudentLeadRepository : IStudentLeadRepository
     {
-        private readonly StudentsLeadDbContext _context;
-        public StudentLeadRepository(StudentsLeadDbContext context)
+        private readonly ApplicationDbContext _context;
+        public StudentLeadRepository(ApplicationDbContext context)
         {
             _context = context;
         }
@@ -45,7 +46,9 @@ namespace InternifyWebAPI.Data
                             new SqlParameter("@Email", lead.Email ?? (object)DBNull.Value),
                             new SqlParameter("@College", lead.CollegeName ?? (object)DBNull.Value),
                             new SqlParameter("@Profession", lead.ProfessionId),
-                            new SqlParameter("@ChoosedPlan", lead.ChossedPlan)
+                            //new SqlParameter("@ChoosedPlan", lead.ChossedPlan)
+                            new SqlParameter("@ChoosedPlan", (int)lead.ChossedPlan)
+                           
                     };
 
                         var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
@@ -147,7 +150,8 @@ namespace InternifyWebAPI.Data
                                     Email = reader["Email"]?.ToString(),
                                     CollegeName = reader["College"]?.ToString(),
                                     ProfessionId = reader["Profession"] != DBNull.Value ? Convert.ToInt32(reader["Profession"]) : 0,
-                                    ChossedPlan = reader["ChoosedPlan"] != DBNull.Value ? Convert.ToInt32(reader["ChoosedPlan"]) : 0
+                                    //ChossedPlan = reader["ChoosedPlan"] != DBNull.Value ? Convert.ToInt32(reader["ChoosedPlan"]) : 0
+                                    ChossedPlan = reader["ChoosedPlan"] != DBNull.Value ? (PlanType)Convert.ToInt32(reader["ChoosedPlan"]) : PlanType.None
 
                                 };
 
@@ -206,7 +210,9 @@ namespace InternifyWebAPI.Data
                                     Email = reader["Email"]?.ToString(),
                                     CollegeName = reader["College"]?.ToString(),
                                     ProfessionId = reader["Profession"] != DBNull.Value ? Convert.ToInt32(reader["Profession"]) : 0,
-                                    ChossedPlan = reader["ChoosedPlan"] != DBNull.Value ? Convert.ToInt32(reader["ChoosedPlan"]) : 0
+                                    // ChossedPlan = reader["ChoosedPlan"] != DBNull.Value ? Convert.ToInt32(reader["ChoosedPlan"]) : 0
+                                    ChossedPlan = reader["ChoosedPlan"] != DBNull.Value ? (PlanType)Convert.ToInt32(reader["ChoosedPlan"]): PlanType.None
+
                                 };
                             }
                         }
@@ -255,7 +261,9 @@ namespace InternifyWebAPI.Data
                         new SqlParameter("@Email", studentLead.Email ?? (object)DBNull.Value),
                         new SqlParameter("@College", studentLead.CollegeName ?? (object)DBNull.Value),
                         new SqlParameter("@Profession", studentLead.ProfessionId),
-                        new SqlParameter("@ChoosedPlan", studentLead.ChossedPlan)
+                        //new SqlParameter("@ChoosedPlan", studentLead.ChossedPlan)
+                        new SqlParameter("@ChoosedPlan", (int)studentLead.ChossedPlan)
+                
                        };
 
                         var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)

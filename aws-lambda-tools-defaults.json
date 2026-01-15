@@ -1,0 +1,20 @@
+{
+  "region": "eu-north-1",
+  "profile": "default",
+  "configuration": "Release",
+  "framework": "net8.0",
+  "function-name": "Internify",
+  "function-description": "",
+  "package-type": "Zip",
+  "function-handler": "InternifyWebAPI",
+  "function-memory-size": 512,
+  "function-role": "arn:aws:iam::207490018802:role/service-role/Internify-role-8hhbdl9b",
+  "function-timeout": 15,
+  "function-runtime": "dotnet8",
+  "function-architecture": "x86_64",
+  "function-subnets": "",
+  "function-security-groups": "",
+  "tracing-mode": "PassThrough",
+  "environment-variables": "",
+  "image-tag": ""
+}

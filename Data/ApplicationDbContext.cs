@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace WebAPIApplication.Data
 {
-    public class StudentsLeadDbContext : DbContext
+    public class ApplicationDbContext : DbContext
     {
-        public StudentsLeadDbContext(DbContextOptions<StudentsLeadDbContext> options)
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
         {
         }

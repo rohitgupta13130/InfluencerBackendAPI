@@ -9,52 +9,100 @@ namespace InternifyWebAPI.Data
 {
     public class OrdersRepository : IOrdersRepository
     {
-        private readonly StudentsLeadDbContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public OrdersRepository(StudentsLeadDbContext context)
+        public OrdersRepository(ApplicationDbContext context)
         {
             _context = context;
         }
+        //public async Task<int> AddAsync(Orders orders)
+        //{
+        //    Log.Information("AddAsync method called");
+        //    try
+        //    {
+        //        using (var connection = _context.Database.GetDbConnection())
+        //        {
+        //            await connection.OpenAsync();
+
+        //            using (var command = connection.CreateCommand())
+        //            {
+        //                command.CommandText = "internify.SaveOrders"; // Stored Procedure name
+        //                command.CommandType = CommandType.StoredProcedure;
+
+        //                // Add parameters
+        //                var parameters = new[]
+        //                {
+        //                    new SqlParameter("@Id", orders.Id),
+        //                    new SqlParameter("@StudentLeadId", orders.StudentLeadId),
+        //                    new SqlParameter("@PaymentStatus", orders.PaymentStatus ?? (object)DBNull.Value),
+        //                    new SqlParameter("@TransactionId", orders.TransactionId ?? (object)DBNull.Value),
+        //                    new SqlParameter("@ChoosedPlan", orders.ChoosedPlan ?? (object)DBNull.Value)
+        //                };
+
+        //                var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
+        //                {
+        //                    Direction = ParameterDirection.Output
+        //                };
+
+        //                command.Parameters.Add(outputParam);
+        //                command.Parameters.AddRange(parameters);
+
+        //                await command.ExecuteNonQueryAsync();
+        //                orders.Id = (int)(outputParam.Value ?? 0);
+        //            }
+
+        //            await connection.CloseAsync();
+        //            Log.Information("Order added successfully: {@Order}", orders);
+        //            return orders.Id;
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Log.Error(ex, "Error occurred in AddAsync");
+        //        throw;
+        //    }
+        //}
+
         public async Task<int> AddAsync(Orders orders)
         {
             Log.Information("AddAsync method called");
+
             try
             {
-                using (var connection = _context.Database.GetDbConnection())
-                {
+                var connection = _context.Database.GetDbConnection();
+
+                if (connection.State != ConnectionState.Open)
                     await connection.OpenAsync();
 
-                    using (var command = connection.CreateCommand())
+                using (var command = connection.CreateCommand())
+                {
+                    command.CommandText = "internify.SaveOrders";
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    command.Parameters.Add(new SqlParameter("@Id", orders.Id));
+                    command.Parameters.Add(new SqlParameter("@StudentLeadId", orders.StudentLeadId));
+                    command.Parameters.Add(new SqlParameter("@PaymentStatus", orders.PaymentStatus ?? (object)DBNull.Value));
+                    command.Parameters.Add(new SqlParameter("@TransactionId", orders.TransactionId ?? (object)DBNull.Value));
+                    command.Parameters.Add(new SqlParameter("@ChoosedPlan", orders.ChoosedPlan ?? (object)DBNull.Value));
+
+                    var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
                     {
-                        command.CommandText = "internify.SaveOrders"; // Stored Procedure name
-                        command.CommandType = CommandType.StoredProcedure;
+                        Direction = ParameterDirection.Output
+                    };
 
-                        // Add parameters
-                        var parameters = new[]
-                        {
-                            new SqlParameter("@Id", orders.Id),
-                            new SqlParameter("@StudentLeadId", orders.StudentLeadId),
-                            new SqlParameter("@PaymentStatus", orders.PaymentStatus ?? (object)DBNull.Value),
-                            new SqlParameter("@TransactionId", orders.TransactionId ?? (object)DBNull.Value),
-                            new SqlParameter("@ChoosedPlan", orders.ChoosedPlan ?? (object)DBNull.Value)
-                        };
+                    command.Parameters.Add(outputParam);
 
-                        var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
-                        {
-                            Direction = ParameterDirection.Output
-                        };
+                    await command.ExecuteNonQueryAsync();
 
-                        command.Parameters.Add(outputParam);
-                        command.Parameters.AddRange(parameters);
-
-                        await command.ExecuteNonQueryAsync();
-                        orders.Id = (int)(outputParam.Value ?? 0);
-                    }
-
-                    await connection.CloseAsync();
-                    Log.Information("Order added successfully: {@Order}", orders);
-                    return orders.Id;
+                    orders.Id = outputParam.Value != DBNull.Value
+                        ? Convert.ToInt32(outputParam.Value)
+                        : 0;
                 }
+
+                await connection.CloseAsync();
+
+                Log.Information("Order added successfully: {@Order}", orders);
+                return orders.Id;
             }
             catch (Exception ex)
             {
@@ -62,6 +110,7 @@ namespace InternifyWebAPI.Data
                 throw;
             }
         }
+
 
 
         public async Task<int> DeleteAsync(int id)

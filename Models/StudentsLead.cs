@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using InternifyWebAPI.Enum;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
 
 namespace InternifyWebAPI.Models
@@ -30,7 +31,8 @@ namespace InternifyWebAPI.Models
 
         public int ProfessionId { get; set; }
 
-        public int ChossedPlan { get; set; }
+        [Required]
+        public PlanType ChossedPlan { get; set; }
 
         public string stream { set { value = "b.tech"; } }
     }

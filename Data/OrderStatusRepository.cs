@@ -9,60 +9,94 @@ namespace InternifyWebAPI.Data
 {
     public class OrderStatusRepository : IOrderStatusRepository
     {
-        private readonly StudentsLeadDbContext _context;
 
-        public OrderStatusRepository(StudentsLeadDbContext context)
+        private readonly ApplicationDbContext _context;
+
+        public OrderStatusRepository(ApplicationDbContext context)
         {
             _context = context;
         }
 
+        //public async Task<int> AddAsync(OrderStatus orderStatus)
+        //{
+        //    Log.Information("AddAsync method called");
+        //    try
+        //    {
+        //        using (var connection = _context.Database.GetDbConnection())
+        //        {
+        //            //await connection.OpenAsync();
+
+        //            using (var command = connection.CreateCommand())
+        //            {
+        //                command.CommandText = "internify.SaveOrderStatus"; // Stored Procedure name
+        //                command.CommandType = CommandType.StoredProcedure;
+
+        //                // Add parameters
+        //                var parameters = new[]
+        //                {
+        //                    new SqlParameter("@Id", orderStatus.Id),
+        //                    new SqlParameter("@State", orderStatus.State),
+        //                    new SqlParameter("@transactionId", orderStatus.TransactionId ?? (object)DBNull.Value),
+        //                    new SqlParameter("@Amount", orderStatus.Amount)
+
+
+        //                };
+
+        //                var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
+        //                {
+        //                    Direction = ParameterDirection.Output
+        //                };
+
+        //                command.Parameters.Add(outputParam);
+        //                command.Parameters.AddRange(parameters);
+
+        //                await command.ExecuteNonQueryAsync();
+        //                orderStatus.Id = (int)(outputParam.Value ?? 0);
+        //            }
+
+        //           // await connection.CloseAsync();
+        //            Log.Information("Order added successfully: {@SaveOrderStatus}", orderStatus);
+        //            return orderStatus.Id;
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Log.Error(ex, "Error occurred in AddAsync");
+        //        throw;
+        //    }
+        //}
+
+
         public async Task<int> AddAsync(OrderStatus orderStatus)
         {
-            Log.Information("AddAsync method called");
-            try
+            using var command = _context.Database.GetDbConnection().CreateCommand();
+
+            command.CommandText = "internify.SaveOrderStatus";
+            command.CommandType = CommandType.StoredProcedure;
+            command.Parameters.Add(new SqlParameter("@Id", orderStatus.Id));
+            command.Parameters.Add(new SqlParameter("@State", orderStatus.State));
+            command.Parameters.Add(new SqlParameter("@TransactionId", orderStatus.TransactionId));
+            command.Parameters.Add(new SqlParameter("@Amount", orderStatus.Amount));
+
+            var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
             {
-                using (var connection = _context.Database.GetDbConnection())
-                {
-                    await connection.OpenAsync();
+                Direction = ParameterDirection.Output
+            };
 
-                    using (var command = connection.CreateCommand())
-                    {
-                        command.CommandText = "internify.SaveOrderStatus"; // Stored Procedure name
-                        command.CommandType = CommandType.StoredProcedure;
+            command.Parameters.Add(outputParam);
 
-                        // Add parameters
-                        var parameters = new[]
-                        {
-                            new SqlParameter("@Id", orderStatus.Id),
-                            new SqlParameter("@State", orderStatus.State),
-                            new SqlParameter("@transactionId", orderStatus.TransactionId ?? (object)DBNull.Value),
-                            new SqlParameter("@Amount", orderStatus.Amount ?? (object)DBNull.Value),
+            if (command.Connection.State != ConnectionState.Open)
+                await command.Connection.OpenAsync();
 
-                        };
+            await command.ExecuteNonQueryAsync();
 
-                        var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
-                        {
-                            Direction = ParameterDirection.Output
-                        };
-
-                        command.Parameters.Add(outputParam);
-                        command.Parameters.AddRange(parameters);
-
-                        await command.ExecuteNonQueryAsync();
-                        orderStatus.Id = (int)(outputParam.Value ?? 0);
-                    }
-
-                    await connection.CloseAsync();
-                    Log.Information("Order added successfully: {@Order}", orderStatus);
-                    return orderStatus.Id;
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "Error occurred in AddAsync");
-                throw;
-            }
+            return (int)outputParam.Value;
         }
+
+
+
+
+
 
 
         public async Task<int> DeleteAsync(int id)
@@ -130,7 +164,8 @@ namespace InternifyWebAPI.Data
                                     Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
                                     State = reader["State"]?.ToString(),
                                     TransactionId = reader["TransactionId"]?.ToString(),
-                                    Amount = reader["Amount"]?.ToString()
+                                    Amount = Convert.ToInt64(reader["Amount"])
+
                                     // Add other properties as needed
                                 };
 
@@ -183,7 +218,8 @@ namespace InternifyWebAPI.Data
                                 orderStatus.Id = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0;
                                 orderStatus.State = reader["State"]?.ToString();
                                 orderStatus.TransactionId = reader["TransactionId"]?.ToString();
-                                orderStatus.Amount = reader["Amount"]?.ToString();
+                                orderStatus.Amount = Convert.ToInt64(reader["Amount"]);
+;
 
                                 // Add more fields as per your Professions model and SP result
                             }
@@ -228,7 +264,7 @@ namespace InternifyWebAPI.Data
                             new SqlParameter("@Id", orderStatus.Id),
                             new SqlParameter("@State", orderStatus.State),
                             new SqlParameter("@transactionId", orderStatus.TransactionId ?? (object)DBNull.Value),
-                            new SqlParameter("@Amount", orderStatus.Amount ?? (object)DBNull.Value),
+                            new SqlParameter("@Amount", orderStatus.Amount),
                         };
 
                         var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)

@@ -62,7 +62,7 @@ namespace WebAPIApplication.Controllers
             return Ok(student);
         }
 
-        [Authorize]
+       // [Authorize]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] StudentsLead student)
         {

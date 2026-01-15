@@ -7,9 +7,9 @@ namespace InternifyWebAPI.Services
 {
     public class LogService : ILogService
     {
-        private readonly StudentsLeadDbContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public LogService(StudentsLeadDbContext context)
+        public LogService(ApplicationDbContext context)
         {
             _context = context;
         }

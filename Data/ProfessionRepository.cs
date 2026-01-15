@@ -9,9 +9,9 @@ namespace InternifyWebAPI.Data
 {
     public class ProfessionRepository : IProfessionRepository
     {
-        private readonly StudentsLeadDbContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public ProfessionRepository(StudentsLeadDbContext context)
+        public ProfessionRepository(ApplicationDbContext context)
         {
             _context = context;
         }
