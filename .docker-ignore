@@ -1,0 +1,25 @@
+# Visual Studio
+.vs/
+.vscode/
+
+# Build output
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Environment / secrets
+*.env
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Docker files (not needed inside image)
+docker-compose*
+Dockerfile*

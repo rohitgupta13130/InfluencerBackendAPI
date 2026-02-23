@@ -1,5 +1,6 @@
 ﻿using InternifyWebAPI.Data;
 using InternifyWebAPI.DTOs;
+using InternifyWebAPI.Enum;
 using InternifyWebAPI.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -30,7 +31,7 @@ namespace InternifyWebAPI.Controllers
         public async Task<IActionResult> PhonePeOrderStatus(
         [FromBody] PhonePeOrderStatusResponse response,
         [FromQuery] int studentLeadId,
-        [FromQuery] string planName
+        [FromQuery] int planName
         )
         {
             if (response == null)
@@ -49,7 +50,8 @@ namespace InternifyWebAPI.Controllers
                 PaymentStatus = response.State,
                 TransactionId = response.OrderId,
                 //ChoosedPlan = studentLead.ChossedPlan.ToString()
-                ChoosedPlan = planName
+                ChoosedPlan = (PlanType)Convert.ToInt32(planName)
+
             };
 
             await _ordersRepository.AddAsync(order);

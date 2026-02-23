@@ -1,4 +1,5 @@
-﻿using InternifyWebAPI.Models;
+﻿using InternifyWebAPI.Enum;
+using InternifyWebAPI.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
@@ -83,7 +84,8 @@ namespace InternifyWebAPI.Data
                     command.Parameters.Add(new SqlParameter("@StudentLeadId", orders.StudentLeadId));
                     command.Parameters.Add(new SqlParameter("@PaymentStatus", orders.PaymentStatus ?? (object)DBNull.Value));
                     command.Parameters.Add(new SqlParameter("@TransactionId", orders.TransactionId ?? (object)DBNull.Value));
-                    command.Parameters.Add(new SqlParameter("@ChoosedPlan", orders.ChoosedPlan ?? (object)DBNull.Value));
+                    command.Parameters.Add(new SqlParameter("@ChoosedPlan", (int)orders.ChoosedPlan));
+
 
                     var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
                     {
@@ -178,7 +180,8 @@ namespace InternifyWebAPI.Data
                                     StudentLeadId = reader["StudentLeadId"] != DBNull.Value ? Convert.ToInt32(reader["StudentLeadId"]) : 0,
                                     PaymentStatus = reader["PaymentStatus"]?.ToString(),
                                     TransactionId = reader["TransactionId"]?.ToString(),
-                                    ChoosedPlan = reader["ChoosedPlan"]?.ToString()
+                                    ChoosedPlan = reader["ChoosedPlan"] != DBNull.Value ? (PlanType)Convert.ToInt32(reader["ChoosedPlan"]): PlanType.None
+
                                     // Add other properties as needed
                                 };
 
@@ -231,8 +234,8 @@ namespace InternifyWebAPI.Data
                                 orders.StudentLeadId = reader["StudentLeadId"] != DBNull.Value ? Convert.ToInt32(reader["StudentLeadId"]) : 0;
                                 orders.PaymentStatus = reader["PaymentStatus"]?.ToString();
                                 orders.TransactionId = reader["TransactionId"]?.ToString();
-                                orders.ChoosedPlan = reader["PaymentStatus"]?.ToString();
-                               
+                                orders.ChoosedPlan = reader["ChoosedPlan"] != DBNull.Value ? (PlanType)Convert.ToInt32(reader["ChoosedPlan"]) : PlanType.None;
+
                                 // Add more fields as per your Professions model and SP result
                             }
                         }
@@ -277,9 +280,9 @@ namespace InternifyWebAPI.Data
                             new SqlParameter("@StudentLeadId", orders.StudentLeadId==0 ?(object)DBNull.Value : orders.StudentLeadId),
                             new SqlParameter("@PaymentStatus", orders.PaymentStatus ?? (object)DBNull.Value),
                             new SqlParameter("@TransactionId", orders.TransactionId ?? (object)DBNull.Value),
-                            new SqlParameter("@ChoosedPlan", orders.ChoosedPlan ?? (object)DBNull.Value)
+                            new SqlParameter("@ChoosedPlan", (int)orders.ChoosedPlan)
 
-                        };
+                    };
 
                         var outputParam = new SqlParameter("@IDToReturn", SqlDbType.Int)
                         {
