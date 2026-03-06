@@ -18,6 +18,11 @@ namespace WebAPIApplication.Data
         public DbSet<Courses> Courses { get; set; }
         public DbSet<Orders> Orders { get; set; }
         public DbSet<OrderStatus> OrderStatus { get; set; }
+        public DbSet<User> Users { get; set; }
+
+        public DbSet<UserType> UserTypes { get; set; }
+
+      
 
     }
 

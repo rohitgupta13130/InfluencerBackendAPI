@@ -61,6 +61,7 @@ builder.Services.AddScoped<ICoursesService, CoursesService>();
 builder.Services.AddScoped<IOrdersService, OrdersService>();
 builder.Services.AddScoped<IOrderStatusService, OrderStatusService>();
 builder.Services.AddScoped<ILogService, LogService>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 // -------------------- CORS --------------------
 builder.Services.AddCors(options =>

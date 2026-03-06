@@ -1,5 +1,5 @@
-﻿using InternifyWebAPI.Models;
-using Microsoft.AspNetCore.Http;
+﻿using InternifyWebAPI.Data;
+using InternifyWebAPI.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
@@ -13,50 +13,74 @@ namespace InternifyWebAPI.Controllers
     [ApiController]
     public class UserController : ControllerBase
     {
-        private IConfiguration _config;
-        public UserController(IConfiguration configuration) 
+        private readonly IConfiguration _config;
+        private readonly IUserRepository _repository;
+
+        public UserController(IConfiguration config, IUserRepository repository)
         {
-            _config = configuration;
+            _config = config;
+            _repository = repository;
         }
 
-        [HttpPost]
-        [Route("Login")]
-        public IActionResult Login(User argUser)
+        [HttpPost("Login")]
+        public async Task<IActionResult> Login(LoginRequest request)
         {
             try
             {
-                Log.Information("Login Method Called " + argUser.UserName + " " + argUser.Password);
-                if (argUser.UserName == "Admin" && argUser.Password == "Admin")
+                if (request == null)
+                    return BadRequest("Invalid request");
+
+                Log.Information("Login attempt for {UserName}", request.UserName);
+
+                var user = await _repository.AuthenticateUser(request.UserName, request.Password);
+
+                if (user == null)
                 {
-                    Log.Information("Login Method Called after if statement " + argUser.UserName + " " + argUser.Password);
-                    var claims = new[]
-                    {
+                    Log.Warning("Invalid login attempt for {UserName}", request.UserName);
+                    return Unauthorized("Invalid username or password");
+                }
+
+                // Claims for JWT
+                var claims = new[]
+                {
                     new Claim(JwtRegisteredClaimNames.Sub, _config["Jwt:Subject"]),
                     new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-                    new Claim("UserId", "Admin"),
-                    new Claim("Email","Admin@123")
+                    new Claim("UserId", user.Id.ToString()),
+                    new Claim("UserName", user.UserName),
+                    new Claim("UserType", user.UserTypeName ?? "")
                 };
 
-                    var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]));
-                    var signIn = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-                    var token = new JwtSecurityToken(
-                        _config["Jwt:Issuer"],
-                        _config["Jwt:Audience"],
-                        claims,
-                        expires: DateTime.UtcNow.AddMinutes(60),
-                        signingCredentials: signIn
-                        );
+                // Secret Key
+                var key = new SymmetricSecurityKey(
+                    Encoding.UTF8.GetBytes(_config["Jwt:Key"])
+                );
 
-                    string tokenValue = new JwtSecurityTokenHandler().WriteToken(token);
-                    Log.Information("Token " + tokenValue);
-                    return Ok(new { Token = tokenValue });
-                }
-                Log.Information("Login Method Called ends");
-                return Unauthorized("Invalid credentials");
+                var signIn = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+                // Token creation
+                var token = new JwtSecurityToken(
+                    issuer: _config["Jwt:Issuer"],
+                    audience: _config["Jwt:Audience"],
+                    claims: claims,
+                    expires: DateTime.UtcNow.AddMinutes(60),
+                    signingCredentials: signIn
+                );
+
+                var tokenValue = new JwtSecurityTokenHandler().WriteToken(token);
+
+                Log.Information("Token generated for {UserName}", user.UserName);
+
+                return Ok(new
+                {
+                    token = tokenValue,
+                    userId = user.Id,
+                    userName = user.UserName,
+                    userType = user.UserTypeName
+                });
             }
             catch (Exception ex)
             {
-                Log.Information("Login Method with Exception " + ex.Message);
+                Log.Error(ex, "Login error occurred");
                 return StatusCode(500, "Internal server error");
             }
         }
