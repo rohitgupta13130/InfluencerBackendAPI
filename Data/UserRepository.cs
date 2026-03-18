@@ -1,6 +1,7 @@
 ﻿using InternifyWebAPI.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Org.BouncyCastle.Crypto.Generators;
 using System.Data;
 using WebAPIApplication.Data;
 
@@ -50,6 +51,50 @@ namespace InternifyWebAPI.Data
             await connection.CloseAsync();
 
             return user;
+        }
+
+
+        public async Task<int> RegisterUser(RegisterRequest request)
+        {
+            var connection = _context.Database.GetDbConnection();
+
+            try
+            {
+                if (connection.State != ConnectionState.Open)
+                    await connection.OpenAsync();
+
+                using (var command = connection.CreateCommand())
+                {
+                    command.CommandText = "internify.RegisterUser";
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    // 🔐 Hash password (Recommended)
+                    // var hashedPassword = BCrypt.Net.BCrypt.HashPassword(request.Password);
+
+                    command.Parameters.Add(new SqlParameter("@FullName", request.FullName));
+                    command.Parameters.Add(new SqlParameter("@Email", request.Email ?? (object)DBNull.Value));
+                    command.Parameters.Add(new SqlParameter("@PhoneNumber", request.PhoneNumber ?? (object)DBNull.Value));
+                    command.Parameters.Add(new SqlParameter("@Password", request.Password));
+
+                    var result = await command.ExecuteScalarAsync();
+
+                    return Convert.ToInt32(result);
+                }
+            }
+            catch (Exception ex)
+            {
+                // 🔴 Log error (very important)
+                Console.WriteLine("Error in RegisterUser: " + ex.Message);
+
+                // Optional: use Serilog if configured
+                // Log.Error(ex, "Error in RegisterUser");
+
+                return -99; // custom error code
+            }
+            finally
+            {
+                await connection.CloseAsync();
+            }
         }
     }
 }

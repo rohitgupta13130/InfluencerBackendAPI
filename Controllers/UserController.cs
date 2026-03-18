@@ -84,5 +84,24 @@ namespace InternifyWebAPI.Controllers
                 return StatusCode(500, "Internal server error");
             }
         }
+
+
+        [HttpPost("Register")]
+        public async Task<IActionResult> Register(RegisterRequest request)
+        {
+            if (request == null)
+                return BadRequest("Invalid data");
+
+            var result = await _repository.RegisterUser(request);
+
+            if (result == -1)
+                return BadRequest("User already exists");
+
+            return Ok(new
+            {
+                message = "Registration successful",
+                userId = result
+            });
+        }
     }
 }
