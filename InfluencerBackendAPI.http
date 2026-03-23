@@ -1,0 +1,6 @@
+@InfluencerBackendAPI_HostAddress = http://localhost:5152
+
+GET {{InfluencerBackendAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,155 @@
+2026-03-24 00:54:41 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 102.0080 ms
+2026-03-24 00:54:41 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 12.8863 ms
+2026-03-24 00:55:47 [Information] Login attempt for "gmai@gmail.com"
+2026-03-24 01:00:09 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 164.1657 ms
+2026-03-24 01:00:09 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 9.7978 ms
+2026-03-24 01:00:44 [Information] Login attempt for "gmai@gmail.com"
+2026-03-24 01:01:08 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 149.4351 ms
+2026-03-24 01:01:08 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 5.4318 ms
+2026-03-24 01:01:43 [Information] Login attempt for "gmai@gmail.com"
+2026-03-24 01:09:17 [Error] Login error occurred for "gmai@gmail.com"
+System.IndexOutOfRangeException: Password
+   at Microsoft.Data.ProviderBase.FieldNameLookup.GetOrdinal(String fieldName)
+   at Microsoft.Data.SqlClient.SqlDataReader.GetOrdinal(String name)
+   at Microsoft.Data.SqlClient.SqlDataReader.get_Item(String name)
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 45
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 67
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 43
+2026-03-24 01:09:18 [Error] HTTP "POST" "/api/User/Login" responded 500 in 457489.3234 ms
+2026-03-24 01:09:23 [Information] Login attempt for "gmai@gmail.com"
+2026-03-24 01:09:25 [Error] Login error occurred for "gmai@gmail.com"
+System.IndexOutOfRangeException: Password
+   at Microsoft.Data.ProviderBase.FieldNameLookup.GetOrdinal(String fieldName)
+   at Microsoft.Data.SqlClient.SqlDataReader.GetOrdinal(String name)
+   at Microsoft.Data.SqlClient.SqlDataReader.get_Item(String name)
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 45
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 67
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 43
+2026-03-24 01:09:25 [Error] HTTP "POST" "/api/User/Login" responded 500 in 3605.7276 ms
+2026-03-24 01:09:36 [Information] Login attempt for "gmai@gmail.com"
+2026-03-24 01:14:48 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 172.7516 ms
+2026-03-24 01:14:48 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 9.3777 ms
+2026-03-24 01:15:30 [Information] Login attempt for "gmai@gmail.com"
+2026-03-24 01:15:35 [Error] Login error occurred for "gmai@gmail.com"
+System.ArgumentNullException: Value cannot be null. (Parameter 'value')
+   at System.ArgumentNullException.Throw(String paramName)
+   at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+   at System.Security.Claims.Claim..ctor(String type, String value, String valueType, String issuer, String originalIssuer, ClaimsIdentity subject, String propertyKey, String propertyValue)
+   at System.Security.Claims.Claim..ctor(String type, String value)
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 52
+2026-03-24 01:15:35 [Error] HTTP "POST" "/api/User/Login" responded 500 in 5173.2680 ms
+2026-03-24 01:15:44 [Information] Login attempt for "gmai@gmail.com"
+2026-03-24 01:15:44 [Error] Login error occurred for "gmai@gmail.com"
+System.ArgumentNullException: Value cannot be null. (Parameter 'value')
+   at System.ArgumentNullException.Throw(String paramName)
+   at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+   at System.Security.Claims.Claim..ctor(String type, String value, String valueType, String issuer, String originalIssuer, ClaimsIdentity subject, String propertyKey, String propertyValue)
+   at System.Security.Claims.Claim..ctor(String type, String value)
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 52
+2026-03-24 01:15:44 [Error] HTTP "POST" "/api/User/Login" responded 500 in 388.5462 ms
+2026-03-24 01:16:25 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 165.7076 ms
+2026-03-24 01:16:25 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 7.0253 ms
+2026-03-24 01:16:54 [Information] Login attempt for "gmai@gmail.com"
+2026-03-24 01:19:33 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 169.2842 ms
+2026-03-24 01:19:33 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 8.3960 ms
+2026-03-24 01:20:01 [Information] Login attempt for "gmai@gmail.com"
+2026-03-24 01:20:25 [Error] Login error occurred for "gmai@gmail.com"
+System.IndexOutOfRangeException: Password
+   at Microsoft.Data.ProviderBase.FieldNameLookup.GetOrdinal(String fieldName)
+   at Microsoft.Data.SqlClient.SqlDataReader.GetOrdinal(String name)
+   at Microsoft.Data.SqlClient.SqlDataReader.get_Item(String name)
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 45
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 60
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 43
+2026-03-24 01:20:25 [Error] HTTP "POST" "/api/User/Login" responded 500 in 24147.0207 ms
+2026-03-24 01:22:40 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 164.2649 ms
+2026-03-24 01:22:40 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 7.4706 ms
+2026-03-24 01:22:59 [Information] Login attempt for "admin"
+2026-03-24 01:23:04 [Error] Login error occurred for "admin"
+System.ArgumentNullException: Value cannot be null. (Parameter 'value')
+   at System.ArgumentNullException.Throw(String paramName)
+   at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+   at System.Security.Claims.Claim..ctor(String type, String value, String valueType, String issuer, String originalIssuer, ClaimsIdentity subject, String propertyKey, String propertyValue)
+   at System.Security.Claims.Claim..ctor(String type, String value)
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 52
+2026-03-24 01:23:04 [Error] HTTP "POST" "/api/User/Login" responded 500 in 5347.6058 ms
+2026-03-24 01:29:24 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 177.6073 ms
+2026-03-24 01:29:24 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 6.0230 ms
+2026-03-24 01:29:55 [Information] Login attempt for "gmai@gmail.com"
+2026-03-24 01:30:00 [Error] Login error occurred for "gmai@gmail.com"
+System.ArgumentNullException: Value cannot be null. (Parameter 'value')
+   at System.ArgumentNullException.Throw(String paramName)
+   at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+   at System.Security.Claims.Claim..ctor(String type, String value, String valueType, String issuer, String originalIssuer, ClaimsIdentity subject, String propertyKey, String propertyValue)
+   at System.Security.Claims.Claim..ctor(String type, String value)
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 52
+2026-03-24 01:30:00 [Error] HTTP "POST" "/api/User/Login" responded 500 in 5221.0996 ms
+2026-03-24 01:35:02 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 109.4408 ms
+2026-03-24 01:35:02 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 8.1612 ms
+2026-03-24 01:36:16 [Error] HTTP "POST" "/api/User/Login" responded 500 in 14255.6848 ms
+2026-03-24 01:38:54 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 161.9520 ms
+2026-03-24 01:38:54 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 6.3837 ms
+2026-03-24 01:39:28 [Information] HTTP "POST" "/api/User/Login" responded 200 in 5255.0982 ms
+2026-03-24 01:54:47 [Information] HTTP "POST" "/api/User/Login" responded 200 in 2524.1958 ms
+2026-03-24 01:55:31 [Information] Registration attempt for "shadablm30@gmail.com"
+2026-03-24 01:55:32 [Information] Registering user with Email "shadablm30@gmail.com"
+2026-03-24 01:55:32 [Information] User registered successfully with ID 2
+2026-03-24 01:55:32 [Information] User registered successfully with ID 2
+2026-03-24 01:55:32 [Information] HTTP "POST" "/api/User/Register" responded 200 in 2874.4397 ms
+2026-03-24 02:00:10 [Information] Registration attempt for "shadablm30@gmail.com"
+2026-03-24 02:00:10 [Information] Registering user with Email "shadablm30@gmail.com"
+2026-03-24 02:00:10 [Warning] User already exists with Email "shadablm30@gmail.com"
+2026-03-24 02:00:10 [Warning] User already exists with email "shadablm30@gmail.com"
+2026-03-24 02:00:10 [Information] HTTP "POST" "/api/User/Register" responded 400 in 1949.1431 ms
+2026-03-24 02:00:23 [Information] Registration attempt for "shadablm30@gmail.com"
+2026-03-24 02:00:23 [Information] Registering user with Email "shadablm30@gmail.com"
+2026-03-24 02:00:23 [Warning] User already exists with Email "shadablm30@gmail.com"
+2026-03-24 02:00:23 [Warning] User already exists with email "shadablm30@gmail.com"
+2026-03-24 02:00:23 [Information] HTTP "POST" "/api/User/Register" responded 400 in 2487.9380 ms
+2026-03-24 02:00:37 [Information] Registration attempt for "shadablm20@gmail.com"
+2026-03-24 02:00:37 [Information] Registering user with Email "shadablm20@gmail.com"
+2026-03-24 02:00:37 [Information] User registered successfully with ID 3
+2026-03-24 02:00:37 [Information] User registered successfully with ID 3
+2026-03-24 02:00:37 [Information] HTTP "POST" "/api/User/Register" responded 200 in 2289.8693 ms
+2026-03-24 02:27:00 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 84.6125 ms
+2026-03-24 02:27:00 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 9.0058 ms
+2026-03-24 02:27:41 [Information] Login API called
+2026-03-24 02:27:41 [Information] Login attempt for Username: "shadablm20@gmail.com"
+2026-03-24 02:27:41 [Information] AuthenticateUser method called for Username: "shadablm20@gmail.com"
+2026-03-24 02:27:42 [Information] Opening database connection
+2026-03-24 02:27:45 [Information] Executing stored procedure influencer.AuthenticateUser
+2026-03-24 02:27:46 [Information] User found for Username: "shadablm20@gmail.com"
+2026-03-24 02:27:46 [Information] Database connection closed (AuthenticateUser)
+2026-03-24 02:27:46 [Information] User authenticated successfully. UserId: 3
+2026-03-24 02:27:46 [Information] JWT token generated successfully for UserId: 3
+2026-03-24 02:27:46 [Information] HTTP "POST" "/api/User/Login" responded 200 in 5169.6985 ms
+2026-03-24 02:28:17 [Information] Login API called
+2026-03-24 02:28:17 [Information] Login attempt for Username: "9653446073"
+2026-03-24 02:28:17 [Information] AuthenticateUser method called for Username: "9653446073"
+2026-03-24 02:28:17 [Information] Opening database connection
+2026-03-24 02:28:17 [Information] Executing stored procedure influencer.AuthenticateUser
+2026-03-24 02:28:18 [Information] User found for Username: "9653446073"
+2026-03-24 02:28:18 [Information] Database connection closed (AuthenticateUser)
+2026-03-24 02:28:18 [Information] User authenticated successfully. UserId: 1
+2026-03-24 02:28:18 [Information] JWT token generated successfully for UserId: 1
+2026-03-24 02:28:18 [Information] HTTP "POST" "/api/User/Login" responded 200 in 368.4757 ms
+2026-03-24 02:28:20 [Information] Login API called
+2026-03-24 02:28:20 [Information] Login attempt for Username: "9653446073"
+2026-03-24 02:28:20 [Information] AuthenticateUser method called for Username: "9653446073"
+2026-03-24 02:28:20 [Information] Opening database connection
+2026-03-24 02:28:20 [Information] Executing stored procedure influencer.AuthenticateUser
+2026-03-24 02:28:20 [Information] User found for Username: "9653446073"
+2026-03-24 02:28:20 [Information] Database connection closed (AuthenticateUser)
+2026-03-24 02:28:20 [Information] User authenticated successfully. UserId: 1
+2026-03-24 02:28:20 [Information] JWT token generated successfully for UserId: 1
+2026-03-24 02:28:20 [Information] HTTP "POST" "/api/User/Login" responded 200 in 477.8077 ms
+2026-03-24 02:29:47 [Information] Register API called
+2026-03-24 02:29:47 [Information] Registration attempt -> Email: "amit@gmail.com", Phone: "7870087237"
+2026-03-24 02:29:47 [Information] RegisterUser method called -> Email: "amit@gmail.com", Phone: "7870087237"
+2026-03-24 02:29:47 [Information] Opening database connection
+2026-03-24 02:29:47 [Information] Executing stored procedure influencer.RegisterUser
+2026-03-24 02:29:47 [Information] User inserted successfully -> UserId: 4
+2026-03-24 02:29:47 [Information] Database connection closed (RegisterUser)
+2026-03-24 02:29:47 [Information] User registered successfully. UserId: 4
+2026-03-24 02:29:47 [Information] HTTP "POST" "/api/User/Register" responded 200 in 368.6054 ms
+2026-03-24 02:35:22 [Information] HTTP "OPTIONS" "/api/User/Login" responded 405 in 1.5298 ms

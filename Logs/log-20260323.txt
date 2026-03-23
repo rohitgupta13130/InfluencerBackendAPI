@@ -1,0 +1,147 @@
+2026-03-23 22:13:17 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 85.0349 ms
+2026-03-23 22:13:17 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 6.4539 ms
+2026-03-23 22:13:35 [Information] Login attempt for "admin"
+2026-03-23 22:13:38 [Information] Authenticating user "admin"
+2026-03-23 22:13:39 [Warning] Authentication failed for "admin"
+2026-03-23 22:13:39 [Warning] Invalid login attempt for "admin"
+2026-03-23 22:13:39 [Information] HTTP "POST" "/api/User/Login" responded 401 in 3942.9261 ms
+2026-03-23 22:15:22 [Information] Registration attempt for "admin@gmail.com"
+2026-03-23 22:15:23 [Information] Registering user with Email "admin@gmail.com"
+2026-03-23 22:15:23 [Warning] User already exists with Email "admin@gmail.com"
+2026-03-23 22:15:23 [Warning] User already exists with email "admin@gmail.com"
+2026-03-23 22:15:23 [Information] HTTP "POST" "/api/User/Register" responded 400 in 337.8130 ms
+2026-03-23 22:16:06 [Information] Registration attempt for "gmai@gmail.com"
+2026-03-23 22:16:06 [Information] Registering user with Email "gmai@gmail.com"
+2026-03-23 22:16:06 [Information] User registered successfully with ID 1
+2026-03-23 22:16:06 [Information] User registered successfully with ID 1
+2026-03-23 22:16:06 [Information] HTTP "POST" "/api/User/Register" responded 200 in 395.2942 ms
+2026-03-23 22:17:58 [Information] Login attempt for "9653446072"
+2026-03-23 22:17:58 [Information] Authenticating user "9653446072"
+2026-03-23 22:17:58 [Warning] Authentication failed for "9653446072"
+2026-03-23 22:17:58 [Warning] Invalid login attempt for "9653446072"
+2026-03-23 22:17:58 [Information] HTTP "POST" "/api/User/Login" responded 401 in 329.2878 ms
+2026-03-23 22:18:09 [Information] Login attempt for "9653446073"
+2026-03-23 22:18:09 [Information] Authenticating user "9653446073"
+2026-03-23 22:18:09 [Information] User authenticated successfully: "9653446073"
+2026-03-23 22:18:10 [Error] Login error occurred for "9653446073"
+System.ArgumentNullException: Value cannot be null. (Parameter 'value')
+   at System.ArgumentNullException.Throw(String paramName)
+   at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+   at System.Security.Claims.Claim..ctor(String type, String value, String valueType, String issuer, String originalIssuer, ClaimsIdentity subject, String propertyKey, String propertyValue)
+   at System.Security.Claims.Claim..ctor(String type, String value)
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 52
+2026-03-23 22:18:10 [Error] HTTP "POST" "/api/User/Login" responded 500 in 368.3943 ms
+2026-03-23 22:56:28 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 109.5412 ms
+2026-03-23 22:56:28 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 14.3714 ms
+2026-03-23 22:58:52 [Information] Login attempt for "gmai@gmail.com"
+2026-03-23 22:58:55 [Information] Authenticating user "gmai@gmail.com"
+2026-03-23 22:58:55 [Information] User authenticated successfully: "gmai@gmail.com"
+2026-03-23 22:58:56 [Error] Login error occurred for "gmai@gmail.com"
+System.ArgumentNullException: Value cannot be null. (Parameter 'value')
+   at System.ArgumentNullException.Throw(String paramName)
+   at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+   at System.Security.Claims.Claim..ctor(String type, String value, String valueType, String issuer, String originalIssuer, ClaimsIdentity subject, String propertyKey, String propertyValue)
+   at System.Security.Claims.Claim..ctor(String type, String value)
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 52
+2026-03-23 22:58:56 [Error] HTTP "POST" "/api/User/Login" responded 500 in 4183.2361 ms
+2026-03-23 23:03:34 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 82.8204 ms
+2026-03-23 23:03:34 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 6.4165 ms
+2026-03-23 23:04:47 [Information] Login attempt for "gmai@gmail.com"
+2026-03-23 23:05:13 [Information] Authenticating user "gmai@gmail.com"
+2026-03-23 23:05:41 [Information] User authenticated successfully: "gmai@gmail.com"
+2026-03-23 23:08:07 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 83.6234 ms
+2026-03-23 23:08:07 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 10.3843 ms
+2026-03-23 23:08:44 [Information] Login attempt for "gmai@gmail.com"
+2026-03-23 23:08:48 [Information] Authenticating user "gmai@gmail.com"
+2026-03-23 23:08:48 [Error] Error during authentication for "gmai@gmail.com"
+System.IndexOutOfRangeException: Password
+   at Microsoft.Data.ProviderBase.FieldNameLookup.GetOrdinal(String fieldName)
+   at Microsoft.Data.SqlClient.SqlDataReader.GetOrdinal(String name)
+   at Microsoft.Data.SqlClient.SqlDataReader.get_Item(String name)
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 47
+2026-03-23 23:08:49 [Error] Login error occurred for "gmai@gmail.com"
+System.IndexOutOfRangeException: Password
+   at Microsoft.Data.ProviderBase.FieldNameLookup.GetOrdinal(String fieldName)
+   at Microsoft.Data.SqlClient.SqlDataReader.GetOrdinal(String name)
+   at Microsoft.Data.SqlClient.SqlDataReader.get_Item(String name)
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 47
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 73
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 43
+2026-03-23 23:08:49 [Error] HTTP "POST" "/api/User/Login" responded 500 in 7465.2274 ms
+2026-03-23 23:09:07 [Information] Login attempt for "gmai@gmail.com"
+2026-03-23 23:09:09 [Information] Authenticating user "gmai@gmail.com"
+2026-03-23 23:15:28 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 93.9243 ms
+2026-03-23 23:15:28 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 8.2751 ms
+2026-03-23 23:16:37 [Information] Login attempt for "gmai@gmail.com"
+2026-03-23 23:17:20 [Information] Authenticating user "gmai@gmail.com"
+2026-03-23 23:18:01 [Information] User authenticated successfully: "gmai@gmail.com"
+2026-03-23 23:25:14 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 96.9728 ms
+2026-03-23 23:25:14 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 8.1017 ms
+2026-03-23 23:25:49 [Information] Login attempt for "gmai@gmail.com"
+2026-03-23 23:25:54 [Information] Authenticating user "gmai@gmail.com"
+2026-03-23 23:25:54 [Information] User authenticated successfully: "gmai@gmail.com"
+2026-03-23 23:25:54 [Error] Login error occurred for "gmai@gmail.com"
+System.ArgumentNullException: Value cannot be null. (Parameter 'value')
+   at System.ArgumentNullException.Throw(String paramName)
+   at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+   at System.Security.Claims.Claim..ctor(String type, String value, String valueType, String issuer, String originalIssuer, ClaimsIdentity subject, String propertyKey, String propertyValue)
+   at System.Security.Claims.Claim..ctor(String type, String value)
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 52
+2026-03-23 23:25:54 [Error] HTTP "POST" "/api/User/Login" responded 500 in 7437.3809 ms
+2026-03-23 23:26:01 [Information] Login attempt for "gmai@gmail.com"
+2026-03-23 23:26:05 [Information] Authenticating user "gmai@gmail.com"
+2026-03-23 23:26:11 [Information] User authenticated successfully: "gmai@gmail.com"
+2026-03-23 23:27:15 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 96.4076 ms
+2026-03-23 23:27:15 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 8.3819 ms
+2026-03-23 23:27:46 [Information] Login attempt for "gmai@gmail.com"
+2026-03-23 23:27:50 [Error] Login error occurred for "gmai@gmail.com"
+Microsoft.Data.SqlClient.SqlException (0x80131904): Procedure or function 'AuthenticateUser' expects parameter '@Password', which was not supplied.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 40
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 66
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 43
+ClientConnectionId:192b1def-cea8-43ad-ad07-ee6fcd4b56e3
+Error Number:201,State:4,Class:16
+2026-03-23 23:27:50 [Error] HTTP "POST" "/api/User/Login" responded 500 in 6293.1452 ms
+2026-03-23 23:27:58 [Information] Login attempt for "gmai@gmail.com"
+2026-03-23 23:28:00 [Error] Login error occurred for "gmai@gmail.com"
+Microsoft.Data.SqlClient.SqlException (0x80131904): Procedure or function 'AuthenticateUser' expects parameter '@Password', which was not supplied.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 40
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 66
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 43
+ClientConnectionId:192b1def-cea8-43ad-ad07-ee6fcd4b56e3
+Error Number:201,State:4,Class:16
+2026-03-23 23:29:43 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 87.7041 ms
+2026-03-23 23:29:43 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 8.4399 ms
+2026-03-23 23:30:25 [Information] Login attempt for "gmai@gmail.com"
+2026-03-23 23:30:55 [Error] Login error occurred for "gmai@gmail.com"
+Microsoft.Data.SqlClient.SqlException (0x80131904): Procedure or function 'AuthenticateUser' expects parameter '@Password', which was not supplied.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 40
+   at InfluencerBackendAPI.Repositories.UserRepository.AuthenticateUser(String username, String password) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Repositories\UserRepository.cs:line 66
+   at InfluencerBackendAPI.Controllers.UserController.Login(LoginRequest request) in C:\Users\Shadab Alam\source\repos\InfluencerBackendAPI\InfluencerBackendAPI\Controllers\UserController.cs:line 43
+ClientConnectionId:61c1c1a8-2a94-42df-aacf-5bedcc101b21
+Error Number:201,State:4,Class:16
+2026-03-23 23:30:55 [Error] HTTP "POST" "/api/User/Login" responded 500 in 39090.8699 ms
+2026-03-23 23:31:56 [Information] HTTP "GET" "/swagger/index.html" responded 200 in 112.6700 ms
+2026-03-23 23:31:56 [Information] HTTP "GET" "/swagger/v1/swagger.json" responded 200 in 9.5703 ms
+2026-03-23 23:32:38 [Information] Login attempt for "gmai@gmail.com"
